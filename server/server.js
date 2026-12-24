@@ -11,6 +11,7 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 const facilityRoutes = require("./routes/facilityRoutes");
 const userRoutes = require("./routes/userRoutes");
+const eventRoutes = require("./routes/eventRoutes");
 const { diagnoseWhatsApp, ensureWebhookSubscription, isWhatsAppConfigured } = require("./utils/whatsappService");
 const whatsappWebhookRoutes = require("./routes/whatsappWebhookRoutes");
 const { requireAuth, requireAdmin } = require("./middleware/auth");
@@ -58,6 +59,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/facilities", facilityRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/events", eventRoutes);
 
 // Lets the client choose automatic (Cloud API) or manual WhatsApp sending.
 // Manual unless WHATSAPP_AUTO_SEND=true, so tickets aren't lost while Meta can't deliver.

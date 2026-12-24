@@ -13,6 +13,7 @@ import CheckInScanner from "./components/CheckInScanner";
 import AttendeeForm from "./components/AttendeeForm";
 import BulkAddMembers from "./components/BulkAddMembers";
 import ReportView from "./components/ReportView";
+import EventArchive from "./components/EventArchive";
 import Login from "./components/Login";
 
 const ROLE_MENU_ACCESS = {
@@ -26,6 +27,7 @@ const ROLE_MENU_ACCESS = {
     "member-report",
     "facility-report",
     "registration-report",
+    "event-archive",
   ],
   DataEntry: [
     "dashboard",
@@ -75,6 +77,7 @@ function App() {
     { id: "member-report",        label: "Member Report"        },
     { id: "facility-report",      label: "Facility Report"      },
     { id: "registration-report",  label: "Registration Report"  },
+    { id: "event-archive",        label: "Event Archive"        },
   ];
 
   const currentRole   = normalizeRole(currentUser?.role);
@@ -993,6 +996,15 @@ function App() {
                     facilities={facilities}
                     users={users}
                     onPrintReport={handlePrintReport}
+                  />
+                )}
+
+                {activeMenu === "event-archive" && (
+                  <EventArchive
+                    facilities={facilities}
+                    users={users}
+                    onPrintReport={handlePrintReport}
+                    onChanged={refreshAllData}
                   />
                 )}
 

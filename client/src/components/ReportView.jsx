@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { downloadReportExcel } from "../utils/reportExcel";
 import { registeredBy, scannedBy } from "../utils/staffLabel";
+import { CURRENT_EVENT } from "../utils/currentEvent";
 
 // Delivery status reported by Meta for the last ticket sent
 const WHATSAPP_STATUS = {
@@ -55,6 +56,7 @@ function ReportView({
   onDeleteAttendee,
   onRenumberMembers,
   initialEntryFilter = "",
+  eventInfo = CURRENT_EVENT,
 }) {
   const [searchFacility, setSearchFacility] = useState("");
   const [salesPerson, setSalesPerson] = useState("");
@@ -209,7 +211,7 @@ function ReportView({
   const handleDownloadExcel = async () => {
     try {
       setExcelLoading(true);
-      await downloadReportExcel(type, filteredAttendees, facilities);
+      await downloadReportExcel(type, filteredAttendees, facilities, eventInfo);
     } catch (error) {
       console.error("Excel download:", error);
       alert("Could not create the Excel file. Please try again.");
@@ -564,9 +566,9 @@ function ReportView({
         <p className="mt-2 text-center text-sm text-slate-600">CENTRE POINT HOTELS & RESORTS</p>
 
         <div className="mt-5 text-sm text-slate-700">
-          <p>Event Name : Dhamaaka – The Karan Johar Edition</p>
-          <p>Event Date : 7 Nov, 2026 · 08:30 PM onwards</p>
-          <p>Venue : Hotel Centre Point, Nagpur</p>
+          <p>Event Name : {eventInfo.name}</p>
+          <p>Event Date : {eventInfo.date || "-"}</p>
+          <p>Venue : {eventInfo.venue || "-"}</p>
           <p>Report Date : {new Date().toLocaleDateString()}</p>
           <p>Report Category : {reportCategory}</p>
         </div>

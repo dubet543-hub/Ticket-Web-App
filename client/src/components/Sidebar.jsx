@@ -287,6 +287,7 @@ function Sidebar({ activeMenu, setActiveMenu, currentUser, allowedMenus = [], on
     { id: "attendees", label: "Member",       icon: "MB" },
     { id: "check-in",  label: "Check In",     icon: "CI" },
     { id: "reports",   label: "Report",       icon: "RP" },
+    { id: "event-archive", label: "Event Archive", icon: "EA" },
   ];
 
   const isMasterActive = ["add-category", "add-facility"].includes(activeMenu);
