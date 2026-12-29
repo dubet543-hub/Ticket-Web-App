@@ -1,5 +1,8 @@
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
 require("dotenv").config();
 
 const connectDB = require("./config/db");
@@ -38,10 +41,25 @@ app.use(
 // rawBody is kept for verifying Meta's webhook signature
 app.use(express.json({ limit: "10mb", verify: (req, res, buf) => { req.rawBody = buf; } }));
 
-// Test route
-app.get("/", (req, res) => {
-  res.send("Ticket Generator API is running...");
+// Railway only sends visitors to a new version once this answers 200
+app.get("/health", (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ ready });
 });
+
+// In Docker the built website sits next to the server. On Render it doesn't: API only.
+const clientDist = path.join(__dirname, "..", "client", "dist");
+const servesClient = fs.existsSync(path.join(clientDist, "index.html"));
+
+if (servesClient) {
+  // Built files have a new name on every change, so browsers may keep them
+  app.use("/assets", express.static(path.join(clientDist, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
+  app.use(express.static(clientDist));
+} else {
+  app.get("/", (req, res) => {
+    res.send("Ticket Generator API is running...");
+  });
+}
 
 // Meta calls the webhook itself; it is checked by signature, not by login
 app.use("/api/whatsapp/webhook", whatsappWebhookRoutes);
@@ -73,10 +91,21 @@ app.get("/api/whatsapp/diagnose", requireAdmin, async (req, res) => {
   res.json(await diagnoseWhatsApp());
 });
 
+// Any other address opens the website
+if (servesClient) {
+  app.get("*", (req, res) => res.sendFile(path.join(clientDist, "index.html")));
+}
+
 // Port
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   ensureWebhookSubscription();
+});
+
+// On a new deploy, finish the requests in progress (e.g. a check-in) before stopping
+process.on("SIGTERM", () => {
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 8000).unref();
 });
