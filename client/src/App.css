@@ -324,3 +324,9 @@ tbody tr:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Wide report tables scroll sideways, so the last columns (Actions) can be reached.
+   Tailwind's own class is not generated here: its stylesheet is not imported. */
+.overflow-x-auto {
+  overflow-x: auto;
+}
