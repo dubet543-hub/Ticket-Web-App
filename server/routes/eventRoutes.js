@@ -40,7 +40,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Close the current event: moves every member to the archive, so the next one is CPD0001.
+// Close the current event: moves every member to the archive, so the next one is PLDN0001.
 // One transaction: it all happens or none of it does, and a ticket scanned meanwhile makes it
 // start again with the new check-in instead of losing it.
 router.post("/close", async (req, res) => {

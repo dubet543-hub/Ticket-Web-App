@@ -124,7 +124,7 @@ router.post("/", async (req, res) => {
         name,
         registrationNo,
         qrCode,
-        "Dhamaaka"
+        "Art Attack 2026"
       );
 
       savedAttendee.whatsappStatus = whatsappResult.status;
@@ -386,7 +386,7 @@ router.post("/:id/resend-whatsapp", async (req, res) => {
       attendee.name,
       attendee.registrationNo,
       image,
-      "Dhamaaka"
+      "Art Attack 2026"
     );
 
     attendee.whatsappStatus = whatsappResult.status;

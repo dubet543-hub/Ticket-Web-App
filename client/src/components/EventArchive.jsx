@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import API from "../api";
 import ReportView from "./ReportView";
-import { CURRENT_EVENT } from "../utils/currentEvent";
+import { CURRENT_EVENT, PREVIOUS_EVENT } from "../utils/currentEvent";
 
 const REPORT_TABS = [
   { id: "member", label: "Member Report" },
@@ -28,6 +28,7 @@ function EventArchive({ facilities, users, onPrintReport, onChanged }) {
       const res = await API.get("/events");
       setCurrent(res.data.current);
       setEvents(res.data.events);
+      setForm(res.data.events.length ? CURRENT_EVENT : PREVIOUS_EVENT);
     } catch (err) {
       alert(err?.response?.data?.message || "Failed to load the event archive");
     }
@@ -52,7 +53,7 @@ function EventArchive({ facilities, users, onPrintReport, onChanged }) {
     e.preventDefault();
     const typed = window.prompt(
       `Close "${form.name}" and move its ${current.totalAttendees} members to the archive?\n\n` +
-      "Their tickets will stop working at the gate, and the next member will be CPD0001. " +
+      "Their tickets will stop working at the gate, and the next member will be PLDN0001. " +
       "Categories, gates and logins stay.\n\nType CLOSE to confirm."
     );
     if (typed === null) return;

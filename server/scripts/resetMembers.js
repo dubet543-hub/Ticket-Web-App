@@ -3,7 +3,7 @@ const dotenv = require("dotenv");
 const Attendee = require("../models/Attendee");
 
 // Deletes every member (and with them their tickets, check-ins and WhatsApp status) so the next
-// member starts again at CPD0001. Categories, gates and logins are kept.
+// member starts again at PLDN0001. Categories, gates and logins are kept.
 // Run on the server (Render → Shell):
 //   npm run reset-members          shows what would be deleted
 //   npm run reset-members -- --yes deletes it
@@ -20,12 +20,12 @@ const resetMembers = async () => {
     if (members.length) console.log(`Ticket numbers: ${members.map((member) => member.registrationNo).join(", ")}`);
 
     if (!members.length) {
-      console.log("Nothing to delete. The next member will be CPD0001.");
+      console.log("Nothing to delete. The next member will be PLDN0001.");
     } else if (!confirmed) {
       console.log("\nNothing deleted. To delete all of these, run:  npm run reset-members -- --yes");
     } else {
       const { deletedCount } = await Attendee.deleteMany({});
-      console.log(`\nDeleted ${deletedCount} members. The next member will be CPD0001.`);
+      console.log(`\nDeleted ${deletedCount} members. The next member will be PLDN0001.`);
     }
   } catch (error) {
     console.error("Reset failed:", error.message);

@@ -64,7 +64,9 @@ app.use("/api/events", eventRoutes);
 // Lets the client choose automatic (Cloud API) or manual WhatsApp sending.
 // Manual unless WHATSAPP_AUTO_SEND=true, so tickets aren't lost while Meta can't deliver.
 app.get("/api/whatsapp/status", (req, res) => {
-  res.json({ configured: isWhatsAppConfigured() && process.env.WHATSAPP_AUTO_SEND === "true" });
+  // The approved Dhamaaka template names that event, so it must not carry this event's tickets
+  const oldTemplate = /dhamaaka/i.test(process.env.WHATSAPP_TEMPLATE_NAME || "");
+  res.json({ configured: isWhatsAppConfigured() && process.env.WHATSAPP_AUTO_SEND === "true" && !oldTemplate });
 });
 
 app.get("/api/whatsapp/diagnose", requireAdmin, async (req, res) => {

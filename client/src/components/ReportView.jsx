@@ -239,12 +239,12 @@ function ReportView({
     });
   const toggleAll = () => setSelectedIds(allSelected ? new Set() : new Set(selectableMembers.map((item) => item._id)));
 
-  // CPD numbers not in use below the highest one (gaps left by deleted members)
+  // PLDN numbers not in use below the highest one (gaps left by deleted members)
   const missingNumbers = useMemo(() => {
     const numbers = new Set(
       attendees.map((item) => String(item.registrationNo || "").match(/^([A-Z]+)(\d+)$/)).filter(Boolean).map((match) => Number(match[2]))
     );
-    const prefix = String(attendees.find((item) => /^[A-Z]+\d+$/.test(item.registrationNo || ""))?.registrationNo || "CPD").replace(/\d+$/, "");
+    const prefix = String(attendees.find((item) => /^[A-Z]+\d+$/.test(item.registrationNo || ""))?.registrationNo || "PLDN").replace(/\d+$/, "");
     const missing = [];
     for (let number = 1; number < Math.max(0, ...numbers); number++) {
       if (!numbers.has(number)) missing.push(`${prefix}${String(number).padStart(4, "0")}`);

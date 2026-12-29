@@ -510,7 +510,7 @@ function App() {
     try {
       setCheckInLoading(true);
       setCheckInResult(null);
-      // Show "CPD0001 · name" instead of the long QR text while checking
+      // Show "PLDN0001 · name" instead of the long QR text while checking
       setCheckInForm(p => ({ ...p, scanValue: describeScanValue(scanValue) }));
       const res = await API.post("/checkin", {
         scanValue,
@@ -710,7 +710,7 @@ function App() {
     }
   };
 
-  // Closes gaps in CPD numbers (left by deleted members) and redraws the moved members' QR codes
+  // Closes gaps in PLDN numbers (left by deleted members) and redraws the moved members' QR codes
   const handleRenumberMembers = async (missing) => {
     const shown = missing.slice(0, 10).join(", ") + (missing.length > 10 ? ` and ${missing.length - 10} more` : "");
     if (!window.confirm(

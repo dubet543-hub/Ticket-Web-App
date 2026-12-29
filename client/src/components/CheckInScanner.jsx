@@ -477,7 +477,7 @@ function CheckInScanner({
                     name="scanValue"
                     value={checkInForm.scanValue}
                     onChange={onFormChange}
-                    placeholder="Scan QR or enter Reg. No. (e.g. CPD0001)"
+                    placeholder="Scan QR or enter Reg. No. (e.g. PLDN0001)"
                     autoComplete="off"
                     className="ci-input"
                   />
@@ -501,7 +501,7 @@ function CheckInScanner({
             <p className="ci-hint">
               {checkInLoading
                 ? "Checking ticket…"
-                : <>Ready to scan. Scanner not working? Type the registration number (e.g. <kbd>CPD0001</kbd> or just <kbd>1</kbd>) and press <kbd>Enter</kbd>.</>}
+                : <>Ready to scan. Scanner not working? Type the registration number (e.g. <kbd>PLDN0001</kbd> or just <kbd>1</kbd>) and press <kbd>Enter</kbd>.</>}
             </p>
           </div>
         </div>

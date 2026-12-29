@@ -31,7 +31,7 @@ const getEntryType = (categoryName = "", gender = "") => {
 const buildQRPayload = (attendee, categoryName = "") => {
   const clean = (value) => String(value ?? "").replace(/\s*[|\r\n]+\s*/g, " ").trim();
   return [
-    "DHAMAAKA",
+    "ARTATTACK",
     `REG:${clean(attendee.registrationNo)}`,
     `NAME:${clean(attendee.name)}`,
     `MOB:${clean(attendee.mobile)}`,
@@ -42,12 +42,12 @@ const buildQRPayload = (attendee, categoryName = "") => {
   ].join("|");
 };
 
-// Prefix for registration numbers: CPD0001, CPD0002, ...
+// Prefix for registration numbers: PLDN0001, PLDN0002, ...
 // Override with the REGISTRATION_PREFIX env var for a different event.
-const REGISTRATION_PREFIX = (process.env.REGISTRATION_PREFIX || "CPD").toUpperCase();
+const REGISTRATION_PREFIX = (process.env.REGISTRATION_PREFIX || "PLDN").toUpperCase();
 
 // Cleans up a typed registration number for manual check-in:
-// "cpd0001", "CPD 0001", "CPD-1" -> "CPD0001"; a bare number like "1" or "0001" -> "CPD0001"
+// "pldn0001", "PLDN 0001", "PLDN-1" -> "PLDN0001"; a bare number like "1" or "0001" -> "PLDN0001"
 const normalizeRegistrationNo = (value = "") => {
   const compact = String(value).trim().toUpperCase().replace(/[\s-]+/g, "");
   const match = compact.match(/^([A-Z]*)0*(\d+)$/);
@@ -70,7 +70,7 @@ const parseScanValue = (scanValue = "") => {
   const raw = String(scanValue).trim();
   const tokenMatch = raw.match(/TKN\s*[:;]\s*([0-9a-f-]+)/i);
   const regMatch = raw.match(/REG\s*[:;]\s*([A-Z]*\d+)/i);
-  const isQr = Boolean(tokenMatch || regMatch || /DHAMAAKA/i.test(raw));
+  const isQr = Boolean(tokenMatch || regMatch || /ARTATTACK|DHAMAAKA/i.test(raw));
 
   return {
     isQr,

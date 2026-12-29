@@ -22,8 +22,8 @@ export const generateTicketMessage = (attendee, { updated = false } = {}) => {
 
   const name = attendee.name || "Guest";
   const intro = updated
-    ? "your Dhamaaka entry pass has been updated. Please use this latest pass."
-    : "your Dhamaaka entry pass is attached.";
+    ? "your Art Attack 2026 – One Last Dance entry pass has been updated. Please use this latest pass."
+    : "your entry pass for Art Attack 2026 – One Last Dance (31 Dec, 8 PM, Pablo – The Art Café & Lounge) is attached.";
 
   return `Hello ${name}, ${intro}
 Reg No: ${attendee.registrationNo || "-"} · ${attendee.category?.categoryName || "General"}
