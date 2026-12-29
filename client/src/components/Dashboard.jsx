@@ -287,7 +287,7 @@ export default function Dashboard({ dashboardStats = {}, onPrintReport, onShowPe
         <div style={{ maxWidth: "1380px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "22px" }}>
 
           <div className="print-only">
-            <span><strong>Centre Point Hotels &amp; Resorts</strong> · {CURRENT_EVENT.name} · {CURRENT_EVENT.date}</span>
+            <span><strong>{CURRENT_EVENT.organizer}</strong> · {CURRENT_EVENT.name} · {CURRENT_EVENT.date}</span>
             <span>Printed {new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
           </div>
 

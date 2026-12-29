@@ -2,7 +2,7 @@
 // doesn't turn them into 9.88E+09, and amounts/dates as real numbers/dates so they can be summed.
 
 import { registeredBy, scannedBy } from "./staffLabel";
-import { CURRENT_EVENT } from "./currentEvent";
+import { CURRENT_EVENT, DEFAULT_ORGANIZER } from "./currentEvent";
 
 const WHATSAPP_LABEL = {
   pending: "Not sent",
@@ -86,7 +86,7 @@ export const downloadReportExcel = async (type, items, facilities = [], event = 
 
   const heading = (value) => [{ value, fontWeight: "bold" }];
   const sheetData = [
-    heading(`${report.title} – CENTRE POINT HOTELS & RESORTS`),
+    heading(`${report.title} – ${(event.organizer || DEFAULT_ORGANIZER).toUpperCase()}`),
     [{ value: [event.name, event.date, event.venue].filter(Boolean).join(" · ") }],
     [{ value: `Downloaded ${new Date().toLocaleString("en-IN")} · ${items.length} rows` }],
     [],

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { downloadReportExcel } from "../utils/reportExcel";
 import { registeredBy, scannedBy } from "../utils/staffLabel";
-import { CURRENT_EVENT } from "../utils/currentEvent";
+import { CURRENT_EVENT, DEFAULT_ORGANIZER } from "../utils/currentEvent";
 
 // Delivery status reported by Meta for the last ticket sent
 const WHATSAPP_STATUS = {
@@ -563,7 +563,7 @@ function ReportView({
           </button>
         </div>
         <h3 className="text-center text-2xl font-semibold text-slate-900">{reportTitle}</h3>
-        <p className="mt-2 text-center text-sm text-slate-600">CENTRE POINT HOTELS & RESORTS</p>
+        <p className="mt-2 text-center text-sm text-slate-600">{(eventInfo.organizer || DEFAULT_ORGANIZER).toUpperCase()}</p>
 
         <div className="mt-5 text-sm text-slate-700">
           <p>Event Name : {eventInfo.name}</p>

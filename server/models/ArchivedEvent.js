@@ -7,6 +7,8 @@ const archivedEventSchema = new mongoose.Schema(
     // As printed on the reports, e.g. "7 Nov, 2026 · 08:30 PM onwards"
     date: { type: String, trim: true },
     venue: { type: String, trim: true },
+    // Company name at the top of the reports
+    organizer: { type: String, trim: true },
     closedAt: { type: Date, required: true },
     closedBy: { type: String },
     summary: {

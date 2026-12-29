@@ -45,7 +45,7 @@ router.get("/", async (req, res) => {
 // start again with the new check-in instead of losing it.
 router.post("/close", async (req, res) => {
   try {
-    const [name, date, venue] = ["name", "date", "venue"].map((key) => String(req.body?.[key] || "").trim());
+    const [name, date, venue, organizer] = ["name", "date", "venue", "organizer"].map((key) => String(req.body?.[key] || "").trim());
     if (!name) throw httpError(400, "Event name is required");
 
     const [categories, facilities, users] = await Promise.all([
@@ -64,7 +64,7 @@ router.post("/close", async (req, res) => {
       if (!members.length) throw httpError(400, "The current event has no members to archive");
 
       [event] = await ArchivedEvent.create(
-        [{ name, date, venue, closedAt: new Date(), closedBy: userLabel(req.user), summary: summarize(members) }],
+        [{ name, date, venue, organizer, closedAt: new Date(), closedBy: userLabel(req.user), summary: summarize(members) }],
         { session }
       );
 
